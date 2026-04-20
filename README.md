@@ -130,6 +130,50 @@ Respuesta `404 Not Found`:
 
 ---
 
+## Verificación de Checkpoints
+
+Las siguientes capturas demuestran el funcionamiento correcto de la API en todos los escenarios:
+
+### ✓ El proyecto arranca sin errores
+
+![Project-starts-without-errors](./capturas/Project-starts-without-errors.png)
+
+**Resultado esperado:** Mensaje de logs indicando `Started ApiproductosApplication en X seconds`.
+
+---
+
+### ✓ GET /api/productos retorna 200 OK con la lista completa en formato JSON
+
+![GET-api-productos-returns-200-OK](./capturas/GET-api-productos-returns-200-OK.png)
+
+**Resultado esperado:** Status `200 OK`, lista de productos con estructura JSON válida.
+
+---
+
+### ✓ POST /api/productos con un JSON válido retorna 201 Created con el objeto creado incluyendo el ID asignado
+
+![POST-api-productos-returns-201-Created](./capturas/POST-api-productos-returns-201-Created.png)
+
+**Resultado esperado:** Status `201 Created`, objeto retornado con `id` asignado automáticamente.
+
+---
+
+### ✓ PUT /api/productos/{id} con un ID existente retorna 200 OK con los datos actualizados
+
+![PUT-api-productos-id-returns-200-OK](./capturas/PUT-api-productos-id-returns-200-OK.png)
+
+**Resultado esperado:** Status `200 OK`, objeto actualizado con los nuevos valores.
+
+---
+
+### ✓ DELETE /api/productos/{id} retorna 204 No Content y el elemento ya no aparece en la lista
+
+![DELETE-api-productos-id-returns-204-NoContent](./capturas/DELETE-api-productos-id-returns-204-NoContent.png)
+
+**Resultado esperado:** Status `204 No Content` con cuerpo vacío.
+
+---
+
 ## Componentes clave
 
 - **`Producto`** — POJO con campos `id`, `nombre`, `descripcion`, `precio`. Jackson lo serializa automáticamente a JSON.
